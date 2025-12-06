@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>élixir Parfum - Mujeres</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="portada.css">
+</head>
+<div class="contact-sidebar">
+    <a href="https://wa.link/vazab7" target="_blank" class="contact-item contact-whatsapp">
+        <div class="icon-wrapper">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="ping"></span>
+        </div>
+        <div class="contact-text">
+            <strong>WhatsApp</strong>
+            <span>Chatea ahora</span>
+            <span class="phone">+51 924 859 152</span>
+        </div>
+    </a>
+
+    <a href="https://www.facebook.com/profile.php?id=61572488352776" target="_blank" class="contact-item contact-facebook">
+        <div class="icon-wrapper">
+            <i class="fa-brands fa-facebook-f"></i>
+            <span class="ping"></span>
+        </div>
+        <div class="contact-text">
+            <strong>Facebook</strong>
+            <span>Síguenos</span>
+        </div>
+    </a>
+
+    <a href="https://www.instagram.com/elixirparfum.cl?igsh=c25hZzU2dWU1NTUy" target="_blank" class="contact-item contact-instagram">
+        <div class="icon-wrapper">
+            <i class="fa-brands fa-instagram"></i>
+            <span class="ping"></span>
+        </div>
+        <div class="contact-text">
+            <strong>Instagram</strong>
+            <span>@elixirparfum</span>
+        </div>
+    </a>
+
+    <a href="https://mailto:tu-correo@ejemplo.com?subject=Elixir%20Parfum%20-%20Consulta&body=Hola,%20quiero%20más%20información%20sobre%20sus%20productos.
+" class="contact-item contact-email">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <span class="ping"></span>
+        </div>
+        <div class="contact-text">
+            <strong>Email</strong>
+            <span>Escríbenos</span>
+        </div>
+    </a>
+</div>
+
+<!-- Notificación Flotante -->
+<div class="floating-notification" id="floatingNotif">
+    <button class="close-notif" onclick="closeNotif()">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="notif-icon">
+        <i class="fa-solid fa-gift"></i>
+    </div>
+    <div class="notif-content">
+        <strong>¡Oferta Especial!</strong>
+        <p>Usa el código <span class="code">ELIXIR10</span> y obtén S/. 50 de descuento</p>
+    </div>
+</div>
+<body>
+
+    <!-- PartÍ­culas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-left" onclick="window.location.href='index.html'">
+            <h1>élixir Parfum</h1>
+            <p>Aromas y Elegancia</p>
+        </div>
+        
+        <div class="header-right">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="hombre.html"><i class="fa-solid fa-mars"></i> Hombres</a>
+                <a href="mujeres.html"class="active"><i class="fa-solid fa-venus"></i> Mujeres</a>
+                <a href="unisex.html"><i class="fa-solid fa-star"></i> Unisex</a>
+            </nav>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar perfumes...">
+            <i class="fa-solid fa-search search-icon"></i>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <a href="carrito.html" class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="carritoContador" style="position: absolute; top: -8px; right: -8px; background: #EFBF04; color: #000; border-radius: 50%; width: 22px; height: 22px; display: none; justify-content: center; align-items: center; font-size: 0.75rem; font-weight: 700;">0</span>
+        </a>
+
+            <button class="login-btn" id="openLogin">
+                <i class="fa-solid fa-user"></i> Login
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="videos/motion2Fast_Video_esenciara_perfume_P_0 (1).mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+        <h2>Perfumes para Mujeres</h2>
+        <p>Los perfumes más exclusivos para mujeres</p>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="productos">
+        <div class="section-title">
+        <h2>Colección Femenina</h2>
+        <p>Los perfumes más exclusivos para mujeres</p>
+        </div>
+
+        <div class="productos-grid">
+            <!-- AHORA TODOS TIENEN ONCLICK ✅ -->
+            <div class="card" onclick="window.location.href='hola3.html?id=la-vie-est-belle&from=mujeres'">
+                <div class="img-container">
+                    <img src="img/lavie1.jpeg" alt="La Vie Est Belle">
+                </div>
+                <h3>La Vie Est Belle</h3>
+                <p>Dulce y sofisticada, para mujeres seguras de sí mismas.</p>
+            </div>
+
+            
+            <div class="card" onclick="window.location.href='hola3.html?id=coco-mademoiselle&from=mujeres'">
+                <div class="img-container">
+                    <img src="img/coco1.jpeg" alt="Coco">
+                </div>
+                <h3>Coco Mademoiselle</h3>
+                <p>Sensual y sofisticado, un clásico moderno.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='hola3.html?id=gucci-bamboo&from=mujeres'">
+                <div class="img-container">
+                    <img src="img/gucci-bambo4.jpeg" alt="Gucci Bamboo">
+                </div>
+                <h3>Gucci Bamboo</h3>
+                <p>Elegante y fuerte, con notas de bergamota, lirio y vainilla.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='hola3.html?id=ysl-black-opium&from=mujer'">
+                <div class="img-container">
+                    <img src="img/ysl-black-opium1.jpeg" alt="YSL Black Opium">
+                </div>
+                <h3>YSL Black Opium</h3>
+                <p>Moderno y seductor, con notas de café, vainilla y flores blancas.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='hola3.html?id=versace-bright-crystal&from=mujer'">
+                <div class="img-container">
+                    <img src="img/versace-bright-crystal2.jpeg" alt="Versace Bright Crystal">
+                </div>
+                <h3>Versace Bright Crystal</h3>
+                <p>Fresco y floral, con notas de granada, peonía y almizcle.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='hola3.html?id=ck-one&from=unisex'">
+                <div class="img-container">
+                    <img src="img/ck-one1.jpeg" alt="CK One">
+                </div>
+                <h3>CK One</h3>
+                <p>Fresco y limpio, un clásico unisex con notas cítricas y florales.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='hola3.html?id=tom-ford-neroli&from=unisex'">
+                <div class="img-container">
+                    <img src="img/tom-ford-neroli3.jpeg" alt="Tom Ford Neroli Portofino">
+                </div>
+                <h3>Tom Ford Neroli Portofino</h3>
+                <p>Fresco y cítrico, unisex elegante con notas de neroli, bergamota y flor de azahar.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='hola3.html?id=le-labo-santal&from=unisex'">
+                <div class="img-container">
+                    <img src="img/le-labo-santal4.jpeg" alt="Le Labo Santal 33">
+                </div>
+                <h3>Le Labo Santal 33</h3>
+                <p>Icónico unisex con sándalo, cedro, cardamomo y violeta. Amaderado y sofisticado.</p>
+            </div>
+
+            
+
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>élixir Parfum</h3>
+                <p>Tu destino premium para las fragancias más exclusivas y elegantes del mundo. Descubre el aroma que define tu esencia.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61572488352776"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/elixirparfum.cl?igsh=c25hZzU2dWU1NTUy"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/?lang=es"><i class="fab fa-twitter"></i></a>
+                    <a href="https://wa.link/vazab7"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                    <li><a href="hombre.html"><i class="fa-solid fa-chevron-right"></i> Perfumes Hombres</a></li>
+                    <li><a href="mujeres.html"><i class="fa-solid fa-chevron-right"></i> Perfumes Mujeres</a></li>
+                    <li><a href="unisex.html"><i class="fa-solid fa-chevron-right"></i> Perfumes Unisex</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Información</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Sobre Nosotros</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Términos y Condiciones</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Políticade Privacidad</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Envíos y Devoluciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Lambayeque, Perú</p>
+                <p><i class="fa-solid fa-phone"></i> +51 924 859 152</p>
+                <p><i class="fa-solid fa-envelope"></i> contacto@elixirparfum.com</p>
+                <p><i class="fa-solid fa-clock"></i> Lun - Sab: 9:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 élixir Parfum. Todos los derechos reservados. Diseñado con <i class="fa-solid fa-heart" style="color: #EFBF04;"></i></p>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div class="modal" id="modalLogin">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fa-solid fa-user"></i> Iniciar Sesión</h2>
+            <form>
+                <label><i class="fa-solid fa-envelope"></i> Correo:</label>
+                <input type="email" placeholder="brillithe@gmail.com" required>
+
+                <label><i class="fa-solid fa-key"></i> Contraseña:</label>
+                <input type="password" placeholder="••••••••" required>
+
+                <button type="submit" class="btn-login">
+                    <i class="fa-solid fa-door-open"></i> Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // PartÍ­culas
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 100 + 50 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Header scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Modal
+        const modal = document.getElementById('modalLogin');
+        const openBtn = document.getElementById('openLogin');
+        const closeBtn = document.querySelector('.close');
+
+        openBtn.onclick = () => modal.style.display = 'flex';
+        closeBtn.onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        };
+
+                // 🔝 BOTÓN VOLVER ARRIBA - Agregar al final de navigation.js
+
+// Mostrar/ocultar botón según scroll
+window.addEventListener('scroll', () => {
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    
+    if (scrollBtn) {
+        if (window.scrollY > 300) {
+            scrollBtn.classList.add('visible');
+        } else {
+            scrollBtn.classList.remove('visible');
+        }
+    }
+});
+
+// Función para volver arriba con animación suave
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// Cerrar notificación flotante
+function closeNotif() {
+    const notif = document.getElementById('floatingNotif');
+    if (notif) {
+        notif.style.animation = 'slideOutRight 0.5s ease';
+        setTimeout(() => {
+            notif.style.display = 'none';
+        }, 500);
+    }
+}
+
+// Animación de salida para la notificación
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Auto-cerrar notificación después de 10 segundos
+setTimeout(() => {
+    closeNotif();
+}, 10000);
+
+</script>
+
+<!-- Botón Volver Arriba Premium -->
+<button class="btn-scroll-top" id="scrollTopBtn" onclick="scrollToTop()">
+    <div class="scroll-progress"></div>
+    <i class="fa-solid fa-arrow-up"></i>
+    <span class="tooltip-scroll">Volver arriba</span>
+</button>
+
+<script src="productos.js"></script>
+<script src="navigation.js"></script>
+
+</body>
+</html>

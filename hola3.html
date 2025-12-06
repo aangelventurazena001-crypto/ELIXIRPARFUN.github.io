@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>élixir Parfum - Detalle del Producto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(239,191,4,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 3rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(239, 191, 4, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 0.8rem 3rem;
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 10px 40px rgba(239, 191, 4, 0.1);
+        }
+
+        .header-left h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #EFBF04 0%, #ffd966 50%, #EFBF04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: shimmer 3s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header-left p {
+            font-size: 0.75rem;
+            color: rgba(239, 191, 4, 0.7);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 0.2rem;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a, .back-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 50px;
+            color: #EFBF04;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active,
+        .back-btn:hover {
+            background: rgba(239, 191, 4, 0.2);
+            border-color: #EFBF04;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(239, 191, 4, 0.3);
+        }
+
+        .container {
+            margin-top: 100px;
+            padding: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #EFBF04;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .producto-detalle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .galeria {
+            position: relative;
+        }
+
+        .imagen-principal {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 25px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .imagen-principal img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 40px rgba(239, 191, 4, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .imagen-principal:hover img {
+            transform: scale(1.05);
+        }
+
+        .miniaturas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .miniatura {
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(239, 191, 4, 0.2);
+            border-radius: 15px;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .miniatura:hover,
+        .miniatura.active {
+            border-color: #EFBF04;
+            background: rgba(239, 191, 4, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .miniatura img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .info-producto {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .categoria {
+            color: #EFBF04;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .titulo-producto {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #EFBF04;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .marca {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stars {
+            color: #EFBF04;
+            font-size: 1.2rem;
+        }
+
+        .reviews {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .precio-container {
+            background: linear-gradient(135deg, rgba(239,191,4,0.1) 0%, rgba(239,191,4,0.05) 100%);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .precio {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #EFBF04;
+            font-weight: 700;
+        }
+
+        .precio-anterior {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: line-through;
+            margin-left: 1rem;
+        }
+
+        .descuento {
+            display: inline-block;
+            background: #EFBF04;
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .descripcion-corta {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .opciones {
+            margin-bottom: 2rem;
+        }
+
+        .opcion-grupo {
+            margin-bottom: 1.5rem;
+        }
+
+        .opcion-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .tamanos {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tamano-btn {
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 12px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tamano-btn:hover,
+        .tamano-btn.active {
+            background: rgba(239, 191, 4, 0.2);
+            border-color: #EFBF04;
+            transform: translateY(-2px);
+        }
+
+        .cantidad {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cantidad-control {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .cantidad-btn {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #EFBF04;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cantidad-btn:hover {
+            background: rgba(239, 191, 4, 0.2);
+        }
+
+        .cantidad-input {
+            width: 60px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-agregar {
+            flex: 1;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #EFBF04 0%, #d4a004 100%);
+            color: #000;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-agregar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(239, 191, 4, 0.4);
+        }
+
+        .btn-favorito {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 15px;
+            color: #EFBF04;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-favorito:hover {
+            background: rgba(239, 191, 4, 0.2);
+            transform: translateY(-3px);
+        }
+
+
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .caracteristica-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 191, 4, 0.2);
+            border-radius: 12px;
+        }
+
+        .caracteristica-icon {
+            color: #EFBF04;
+            font-size: 1.5rem;
+        }
+
+        .caracteristica-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .tabs {
+            margin-bottom: 3rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(239, 191, 4, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            color: #EFBF04;
+            border-bottom-color: #EFBF04;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .descripcion-completa {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .descripcion-completa h3 {
+            color: #EFBF04;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .especificaciones {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .espec-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 191, 4, 0.2);
+            border-radius: 12px;
+        }
+
+        .espec-label {
+            color: #EFBF04;
+            font-weight: 600;
+        }
+
+        .espec-value {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contacto-section {
+            background: linear-gradient(135deg, rgba(239,191,4,0.1) 0%, rgba(239,191,4,0.05) 100%);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contacto-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #EFBF04;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contacto-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .contacto-icon {
+            font-size: 3rem;
+            color: #EFBF04;
+            margin-bottom: 1rem;
+        }
+
+        .contacto-text h4 {
+            color: #EFBF04;
+            margin-bottom: 0.5rem;
+        }
+
+        .contacto-text p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contacto-text a {
+            color: #EFBF04;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-text a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(0,0,0,0.98) 100%);
+            border-top: 1px solid rgba(239, 191, 4, 0.3);
+            padding: 4rem 3rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Cinzel', serif;
+            color: #EFBF04;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #EFBF04, transparent);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: #EFBF04;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(239, 191, 4, 0.1);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #EFBF04;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(239, 191, 4, 0.2);
+            border-color: #EFBF04;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(239, 191, 4, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(239, 191, 4, 0.2);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 968px) {
+            .producto-detalle {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .titulo-producto {
+                font-size: 2rem;
+            }
+
+            .precio {
+                font-size: 2rem;
+            }
+
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .caracteristicas {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .miniaturas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tamanos {
+                flex-wrap: wrap;
+            }
+
+            .tab-buttons {
+                flex-wrap: wrap;
+            }
+
+            .espec-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <header class="header" id="header">
+        <div class="header-left" onclick="window.location.href='index.html'">
+            <h1>élixir Parfum</h1>
+            <p>Aromas y Elegancia</p>
+        </div>
+        
+        <div class="header-right">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="hombre.html"><i class="fa-solid fa-mars"></i> Hombres</a>
+                <a href="mujeres.html"><i class="fa-solid fa-venus"></i> Mujeres</a>
+                <a href="unisex.html"><i class="fa-solid fa-star"></i> Unisex</a>
+            </nav>
+
+            <a href="carrito.html" class="cart-btn" style="position: relative; padding: 0.7rem 1.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 191, 4, 0.3); border-radius: 50px; color: #EFBF04; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="carritoContador" style="position: absolute; top: -8px; right: -8px; background: #EFBF04; color: #000; border-radius: 50%; width: 22px; height: 22px; display: none; justify-content: center; align-items: center; font-size: 0.75rem; font-weight: 700;">0</span>
+            </a>
+
+
+
+            <button class="back-btn" onclick="window.history.back()">
+                <i class="fa-solid fa-arrow-left"></i> Volver
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a href="hombre.html">Hombres</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Dior Sauvage</span>
+        </div>
+
+        <div class="producto-detalle">
+            <div class="galeria">
+                <div class="imagen-principal">
+                    <img id="imagenPrincipal" src="img/suaveg1.jpeg" alt="Dior Sauvage">
+                </div>
+                <div class="miniaturas">
+                    <div class="miniatura active" onclick="cambiarImagen('https://images.unsplash.com/photo-1541643600914-78b084683601?w=800', this)">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=200" alt="Vista 1">
+                    </div>
+                    <div class="miniatura" onclick="cambiarImagen('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800', this)">
+                        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=200" alt="Vista 2">
+                    </div>
+                    <div class="miniatura" onclick="cambiarImagen('https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=800', this)">
+                        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=200" alt="Vista 3">
+                    </div>
+                    <div class="miniatura" onclick="cambiarImagen('https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=800', this)">
+                        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=200" alt="Vista 4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-producto">
+                <div class="categoria">
+                    <i class="fa-solid fa-tag"></i> PERFUME PARA HOMBRE
+                </div>
+
+                <h1 class="titulo-producto">Dior Sauvage</h1>
+                
+                <p class="marca">by Christian Dior</p>
+
+                <div class="rating">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="reviews">(4.8) 2,547 reseñas</span>
+                </div>
+
+                <div class="precio-container">
+                    <span class="precio">S/. 459.00</span>
+                    <span class="precio-anterior">S/. 599.00</span>
+                    <div class="descuento">
+                        <i class="fa-solid fa-fire"></i> ¡23% de descuento!
+                    </div>
+                </div>
+
+                <p class="descripcion-corta">
+                    Una fragancia salvaje y noble que captura la esencia de un cielo al atardecer. 
+                    Con notas frescas de bergamota calabresa y pimienta de Sichuan que se combinan 
+                    con la masculinidad del ambroxán.
+                </p>
+
+                <div class="opciones">
+                    <div class="opcion-grupo">
+                        <label class="opcion-label"><i class="fa-solid fa-flask"></i> Tamaño:</label>
+                        <div class="tamanos">
+                            <button class="tamano-btn" onclick="seleccionarTamano(this, 60)">60ml</button>
+                            <button class="tamano-btn active" onclick="seleccionarTamano(this, 100)">100ml</button>
+                            <button class="tamano-btn" onclick="seleccionarTamano(this, 200)">200ml</button>
+                        </div>
+                    </div>
+
+                    <div class="opcion-grupo">
+                        <label class="opcion-label"><i class="fa-solid fa-calculator"></i> Cantidad:</label>
+                        <div class="cantidad">
+                            <div class="cantidad-control">
+                                <button class="cantidad-btn" onclick="cambiarCantidad(-1)">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <input type="text" class="cantidad-input" id="cantidadInput" value="1" readonly>
+                                <button class="cantidad-btn" onclick="cambiarCantidad(1)">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acciones">
+                    <button class="btn-agregar" onclick="agregarAlCarrito()">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Agregar al Carrito
+                    </button>
+                    <button class="btn-favorito" onclick="toggleFavorito(this)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+
+                <div class="caracteristicas">
+                    <div class="caracteristica-item">
+                        <i class="fa-solid fa-truck-fast caracteristica-icon"></i>
+                        <span class="caracteristica-text">Envío gratis en compras mayores a S/. 200</span>
+                    </div>
+                    <div class="caracteristica-item">
+                        <i class="fa-solid fa-box-open caracteristica-icon"></i>
+                        <span class="caracteristica-text">Embalaje seguro y discreto</span>
+                    </div>
+                    <div class="caracteristica-item">
+                        <i class="fa-solid fa-rotate caracteristica-icon"></i>
+                        <span class="caracteristica-text">Devoluciones fáciles en 30 días</span>
+                    </div>
+                    <div class="caracteristica-item">
+                        <i class="fa-solid fa-headset caracteristica-icon"></i>
+                        <span class="caracteristica-text">Soporte al cliente 24/7</span>
+                    </div>
+                </div>    
+                </div>
+        </div>
+
+        <!-- Pirámide Olfativa - SecciÍ³n destacada -->
+
+
+        <!-- Tabs de informaciÍ³n -->
+        <div class="tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="cambiarTab(0)">
+                    <i class="fa-solid fa-circle-info"></i> Descripción
+                </button>
+                <button class="tab-btn" onclick="cambiarTab(1)">
+                    <i class="fa-solid fa-flask"></i> Especificaciones
+                </button>
+                <button class="tab-btn" onclick="cambiarTab(2)">
+                    <i class="fa-solid fa-star"></i> Reseñas
+                </button>
+            </div>
+
+            <div class="tab-content active" id="tab0">
+                <div class="descripcion-completa">
+                    <h3>Sobre este producto</h3>
+                    <p>
+                        Dior Sauvage es una fragancia que captura la esencia de espacios abiertos bajo un cielo 
+                        de un azul nocturno ardiente. Una fragancia radical que conjuga nobleza e intensidad con 
+                        notas frescas y sensuales.
+                    </p>
+                    
+                    <h3>Inspiración</h3>
+                    <p>
+                        Inspirado en paisajes desérticos al atardecer, cuando el cielo se tiñe de tonos rojizos 
+                        y dorados. François Demachy, Perfumista-Creador de Dior, ha diseÍ±ado una composición 
+                        en la que la nobleza de la Bergamota se intensifica con notas amaderadas viriles.
+                    </p>
+
+                    <h3>Ocasión de uso</h3>
+                    <p>
+                        Perfecta para uso diario y ocasiones especiales. Su versatilidad permite utilizarla 
+                        tanto en ambientes formales como casuales. Ideal para primavera y verano, aunque su 
+                        carácter amaderado la hace apropiada para cualquier estación.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab1">
+                <div class="especificaciones">
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-tag"></i> Marca:</div>
+                        <div class="espec-value">Christian Dior</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-flask"></i> Tipo:</div>
+                        <div class="espec-value">Eau de Toilette</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-droplet"></i> Concentración:</div>
+                        <div class="espec-value">10-15%</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-clock"></i> Duración:</div>
+                        <div class="espec-value">8-10 horas</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-wind"></i> Estela:</div>
+                        <div class="espec-value">Moderada a Fuerte</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-mars"></i> Género:</div>
+                        <div class="espec-value">Masculino</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-leaf"></i> Familia Olfativa:</div>
+                        <div class="espec-value">Amaderada Aromática Fresca</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-calendar"></i> Año de lanzamiento:</div>
+                        <div class="espec-value">2015</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-user"></i> Perfumista:</div>
+                        <div class="espec-value">François Demachy</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-box"></i> Presentación:</div>
+                        <div class="espec-value">Frasco de vidrio con atomizador</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-shield-halved"></i> Autenticidad:</div>
+                        <div class="espec-value">100% Original con garantía</div>
+                    </div>
+                    <div class="espec-item">
+                        <div class="espec-label"><i class="fa-solid fa-earth-americas"></i> Origen:</div>
+                        <div class="espec-value">Francia</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab2">
+                <div class="descripcion-completa">
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 191, 4, 0.2); border-radius: 15px; padding: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div>
+                                    <strong style="color: #EFBF04; font-size: 1.1rem;">Carlos Méndez</strong>
+                                    <div style="color: #EFBF04; margin-top: 0.5rem; font-size: 0.9rem;">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                </div>
+                                <span style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem;">Hace 2 días</span>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.7;">
+                                Excelente fragancia, muy fresca y duradera. Perfecta para el día a día y ocasiones especiales. 
+                                La proyección es increíble, definitivamente mi favorita.¡100% recomendada!
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 191, 4, 0.2); border-radius: 15px; padding: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div>
+                                    <strong style="color: #EFBF04; font-size: 1.1rem;">Miguel Ángel Torres</strong>
+                                    <div style="color: #EFBF04; margin-top: 0.5rem; font-size: 0.9rem;">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                </div>
+                                <span style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem;">Hace 1 semana</span>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.7;">
+                                Me encanta este perfume. El olor es masculino pero no excesivo, muy elegante. 
+                                Dura todo el día y siempre recibo cumplidos.La entrega fue rápida y el producto llegó bien empacado.
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 191, 4, 0.2); border-radius: 15px; padding: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div>
+                                    <strong style="color: #EFBF04; font-size: 1.1rem;">Roberto Silva</strong>
+                                    <div style="color: #EFBF04; margin-top: 0.5rem; font-size: 0.9rem;">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                    </div>
+                                </div>
+                                <span style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem;">Hace 2 semanas</span>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.7;">
+                                Muy buen perfume, aunque esperaba que durara un poco más. El aroma es espectacular, 
+                                fresco y varonil. Perfecto para el verano y la primavera.
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 191, 4, 0.2); border-radius: 15px; padding: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div>
+                                    <strong style="color: #EFBF04; font-size: 1.1rem;">Fernando López</strong>
+                                    <div style="color: #EFBF04; margin-top: 0.5rem; font-size: 0.9rem;">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                </div>
+                                <span style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem;">Hace 3 semanas</span>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.7;">
+                                ¡Simplemente espectacular! Es mi tercera compra de este perfume. La atención al cliente 
+                                es excelente y el envío muy rápido. El perfume es original, se nota la calidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SecciÍ³n de Contacto Mejorada -->
+        <div class="contacto-section">
+            <h2 class="contacto-title">Contáctanos</h2>
+            <p style="text-align: center; color: rgba(255, 255, 255, 0.7); margin-bottom: 3rem; font-size: 1.05rem;">
+                ¿Tienes dudas sobre este producto? Estamos aquí para ayudarte
+            </p>
+            <div class="contacto-grid">
+                <div class="contacto-item">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 2.5rem; color: #EFBF04; margin-bottom: 1rem;"></i>
+                    <div class="contacto-text">
+                        <h4>WhatsApp</h4>
+                        <p>Chatea con nosotros</p>
+                        <a href="https://wa.link/vazab7" target="_blank">+51 924 859 152</a>
+                    </div>
+                </div>
+
+                <div class="contacto-item">
+                    <i class="fa-solid fa-envelope" style="font-size: 2.5rem; color: #EFBF04; margin-bottom: 1rem;"></i>
+                    <div class="contacto-text">
+                        <h4>Email</h4>
+                        <p>Escríbenos</p>
+                        <a href="https://mailto:tu-correo@ejemplo.com?subject=Elixir%20Parfum%20-%20Consulta&body=Hola,%20quiero%20más%20información%20sobre%20sus%20productos.">contacto@elixirparfum.com</a>
+                    </div>
+                </div>
+
+                <div class="contacto-item">
+                    <i class="fa-solid fa-phone" style="font-size: 2.5rem; color: #EFBF04; margin-bottom: 1rem;"></i>
+                    <div class="contacto-text">
+                        <h4>Teléfono</h4>
+                        <p>Llámanos</p>
+                        <a href="tel:+51 924 859 152">TELéFONO LLÁMANOS 
+                            +51 924 859 152</a>
+                    </div>
+                </div>
+
+                <div class="contacto-item">
+                    <i class="fa-brands fa-instagram" style="font-size: 2.5rem; color: #EFBF04; margin-bottom: 1rem;"></i>
+                    <div class="contacto-text">
+                        <h4>Instagram</h4>
+                        <p>Siguenos</p>
+                        <a href="https://www.instagram.com/elixirparfum.cl?igsh=c25hZzU2dWU1NTUy" target="_blank">@elixirparfum</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito -->
+    <div id="modalCarrito" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); justify-content: center; align-items: center; z-index: 3000; animation: fadeIn 0.3s ease;">
+        <div style="background: linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%); backdrop-filter: blur(20px); border: 1px solid rgba(239, 191, 4, 0.3); border-radius: 25px; padding: 3rem; width: 90%; max-width: 500px; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); text-align: center;">
+            <span onclick="cerrarModal()" style="position: absolute; right: 1.5rem; top: 1rem; font-size: 2rem; cursor: pointer; color: #EFBF04; transition: all 0.3s ease;">&times;</span>
+            
+            <div style="font-size: 4rem; color: #EFBF04; margin-bottom: 1.5rem;">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            
+            <h2 style="font-family: 'Cinzel', serif; color: #EFBF04; margin-bottom: 1rem; font-size: 2rem;">
+                ¡Agregado al Carrito!
+            </h2>
+            
+            <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem; line-height: 1.6;" id="detalleProducto"></p>
+            
+            <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 2rem; font-size: 0.95rem;">
+                Tu producto ha sido añadido exitosamente
+            </p>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button onclick="cerrarModal()" style="flex: 1; padding: 1rem 1.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 191, 4, 0.3); border-radius: 12px; color: #EFBF04; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 1rem;">
+                    Seguir Comprando
+                </button>
+                <button onclick="window.location.href='carrito.html'" style="flex: 1; padding: 1rem 1.5rem; background: linear-gradient(135deg, #EFBF04 0%, #d4a004 100%); border: none; border-radius: 12px; color: #000; font-weight: 700; cursor: pointer; transition: all 0.3s ease; font-size: 1rem;">
+                    Ver Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>élixir Parfum</h3>
+                <p>
+                    Tu destino para las fragancias más exclusivas y elegantes. 
+                    Ofrecemos perfumes originales de las marcas más prestigiosas del mundo.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61572488352776"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/elixirparfum.cl?igsh=c25hZzU2dWU1NTUy"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/?lang=es"><i class="fab fa-twitter"></i></a>
+                    <a href="https://wa.link/vazab7"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rapidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hombre.html">Perfumes para Hombre</a></li>
+                    <li><a href="mujeres.html">Perfumes para Mujer</a></li>
+                    <li><a href="unisex.html">Perfumes Unisex</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Información</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Políticade Privacidad</a></li>
+                    <li><a href="#">Envíos y Devoluciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Lambayeque, Perú</p>
+                <p><i class="fa-solid fa-phone"></i> +51 924 859 152</p>
+                <p><i class="fa-solid fa-envelope"></i> contacto@elixirparfum.com</p>
+                <p><i class="fa-solid fa-clock"></i> Lun - Sab: 9:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 élixir Parfum. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<script src="productos.js"></script>
+<script src="navigation.js"></script>
+
+<script>
+    // ðŸŽ¯ NUEVO: Obtener ID del producto desde la URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productoId = urlParams.get('id') || 'dior-sauvage'; // Por defecto Dior Sauvage
+    const producto = productos[productoId];
+
+    // ðŸŽ¯ NUEVO: FunciÍ³n para cargar datos del producto
+    function cargarProducto() {
+        if (!producto) {
+            alert('Producto no encontrado');
+            window.location.href = 'index.html';
+            return;
+        }
+
+        // Actualizar tÍ­tulo y metadatos
+        document.title = `${producto.titulo} - élixir Parfum`;
+        
+        // Actualizar breadcrumb
+        document.querySelector('.breadcrumb').innerHTML = `
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a href="${producto.categoria.includes('HOMBRE') ? 'hombre.html' : 'mujeres.html'}">
+                ${producto.categoria.includes('HOMBRE') ? 'Hombres' : 'Mujeres'}
+            </a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>${producto.titulo}</span>
+        `;
+
+        // Actualizar imÁgenes
+        document.getElementById('imagenPrincipal').src = producto.imagenPrincipal;
+        document.getElementById('imagenPrincipal').alt = producto.titulo;
+
+        const miniaturasHTML = producto.miniaturas.map((img, index) => `
+            <div class="miniatura ${index === 0 ? 'active' : ''}" onclick="cambiarImagen('${img}', this)">
+                <img src="${img}" alt="Vista ${index + 1}">
+            </div>
+        `).join('');
+        document.querySelector('.miniaturas').innerHTML = miniaturasHTML;
+
+        // Actualizar informaciÍ³n del producto
+        document.querySelector('.categoria').innerHTML = `
+            <i class="fa-solid fa-tag"></i> ${producto.categoria}
+        `;
+        document.querySelector('.titulo-producto').textContent = producto.titulo;
+        document.querySelector('.marca').textContent = producto.marca;
+
+        // Actualizar rating
+        const starsHTML = generarEstrellas(producto.rating);
+        document.querySelector('.rating').innerHTML = `
+            <div class="stars">${starsHTML}</div>
+            <span class="reviews">(${producto.rating}) ${producto.reviews.toLocaleString()} reseñas</span>
+        `;
+
+        // Actualizar precios
+        document.querySelector('.precio').textContent = `S/. ${producto.precio.toFixed(2)}`;
+        document.querySelector('.precio-anterior').textContent = `S/. ${producto.precioAnterior.toFixed(2)}`;
+        document.querySelector('.descuento').innerHTML = `
+            <i class="fa-solid fa-fire"></i> ${producto.descuento}
+        `;
+
+        // Actualizar descripciÍ³n corta
+        document.querySelector('.descripcion-corta').textContent = producto.descripcionCorta;
+
+        // Actualizar tamaños
+        const tamanosHTML = producto.tamanos.map((tamano, index) => `
+            <button class="tamano-btn ${index === 1 ? 'active' : ''}" onclick="seleccionarTamano(this, ${tamano.ml}, ${tamano.precio})">
+                ${tamano.ml}ml
+            </button>
+        `).join('');
+        document.querySelector('.tamanos').innerHTML = tamanosHTML;
+
+        // Cargar pirÁmide olfativa
+        cargarPiramideOlfativa();
+
+        // Cargar descripciÍ³n completa
+        cargarDescripcionCompleta();
+
+        // Cargar especificaciones
+        cargarEspecificaciones();
+    }
+
+    // ðŸŽ¯ FunciÍ³n para generar estrellas segÍºn rating
+    function generarEstrellas(rating) {
+        let stars = '';
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 !== 0;
+
+        for (let i = 0; i < fullStars; i++) {
+            stars += '<i class="fa-solid fa-star"></i>';
+        }
+        if (hasHalfStar) {
+            stars += '<i class="fa-solid fa-star-half-stroke"></i>';
+        }
+        const emptyStars = 5 - Math.ceil(rating);
+        for (let i = 0; i < emptyStars; i++) {
+            stars += '<i class="fa-regular fa-star"></i>';
+        }
+        return stars;
+    }
+
+    // ðŸŽ¯ FunciÍ³n para cargar pirÁmide olfativa
+    function cargarPiramideOlfativa() {
+        const piramide = producto.piramideOlfativa;
+        const piramideHTML = `
+            <div style="margin: 5rem 0;">
+                <h2 class="section-title" style="font-family: 'Cinzel', serif; font-size: 2.5rem; color: #EFBF04; text-align: center; margin-bottom: 3rem;">
+                    Pirámide Olfativa
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto;">
+                    ${crearTarjetaNota('Notas de Salida', piramide.salida)}
+                    ${crearTarjetaNota('Notas de Corazón', piramide.corazon)}
+                    ${crearTarjetaNota('Notas de Fondo', piramide.fondo)}
+                </div>
+                <p style="margin-top: 2rem; color: rgba(255, 255, 255, 0.6); text-align: center; font-style: italic; font-size: 0.95rem;">
+                    La composición evoluciona sobre la piel revelando diferentes facetas a lo largo del día
+                </p>
+            </div>
+        `;
+        
+        // Insertar antes de los tabs
+        const tabs = document.querySelector('.tabs');
+        tabs.insertAdjacentHTML('beforebegin', piramideHTML);
+    }
+
+    // ðŸŽ¯ Crear tarjeta de nota olfativa
+    function crearTarjetaNota(titulo, nota) {
+        const notasHTML = nota.notas.map(n => `
+            <strong style="color: #EFBF04;">${n.nombre}</strong><br>
+            ${n.descripcion}<br><br>
+        `).join('');
+
+        return `
+            <div style="background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(10px); border: 1px solid rgba(239, 191, 4, 0.2); border-radius: 20px; padding: 2.5rem; text-align: center; transition: all 0.4s ease;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='#EFBF04'; this.style.boxShadow='0 20px 50px rgba(239, 191, 4, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(239, 191, 4, 0.2)'; this.style.boxShadow='none'">
+                <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">${nota.emoji}</div>
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.5rem; color: #EFBF04; margin-bottom: 1rem;">${titulo}</h3>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.8; font-size: 0.95rem;">
+                    ${notasHTML}
+                </p>
+            </div>
+        `;
+    }
+
+    // ðŸŽ¯ Cargar descripciÍ³n completa
+    function cargarDescripcionCompleta() {
+        const desc = producto.descripcionCompleta;
+        document.querySelector('#tab0 .descripcion-completa').innerHTML = `
+            <h3>Sobre este producto</h3>
+            <p>${desc.sobre}</p>
+            <h3>Inspiración</h3>
+            <p>${desc.inspiracion}</p>
+            <h3>Ocasión de uso</h3>
+            <p>${desc.ocasion}</p>
+        `;
+    }
+
+    // ðŸŽ¯ Cargar especificaciones
+    function cargarEspecificaciones() {
+        const espec = producto.especificaciones;
+        const especHTML = Object.entries(espec).map(([key, value]) => {
+            const iconos = {
+                marca: 'fa-tag',
+                tipo: 'fa-flask',
+                concentracion: 'fa-droplet',
+                duracion: 'fa-clock',
+                estela: 'fa-wind',
+                genero: espec.genero === 'Masculino' ? 'fa-mars' : 'fa-venus',
+                familiaOlfativa: 'fa-leaf',
+                año: 'fa-calendar',
+                perfumista: 'fa-user',
+                presentacion: 'fa-box',
+                autenticidad: 'fa-shield-halved',
+                origen: 'fa-earth-americas'
+            };
+
+            const labels = {
+                marca: 'Marca',
+                tipo: 'Tipo',
+                concentracion: 'Concentración',
+                duracion: 'Duración',
+                estela: 'Estela',
+                genero: 'Género',
+                familiaOlfativa: 'Familia Olfativa',
+                año: 'Año de lanzamiento',
+                perfumista: 'Perfumista',
+                presentacion: 'Presentación',
+                autenticidad: 'Autenticidad',
+                origen: 'Origen'
+            };
+
+            return `
+                <div class="espec-item">
+                    <div class="espec-label"><i class="fa-solid ${iconos[key]}"></i> ${labels[key]}:</div>
+                    <div class="espec-value">${value}</div>
+                </div>
+            `;
+        }).join('');
+
+        document.querySelector('#tab1 .especificaciones').innerHTML = especHTML;
+    }
+
+    // Crear partÍ­culas
+    function crearParticulas() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 4 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Efecto scroll header
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // Cambiar imagen principal con efecto suave
+    function cambiarImagen(url, elemento) {
+        const imagenPrincipal = document.getElementById('imagenPrincipal');
+        
+        imagenPrincipal.style.opacity = '0';
+        imagenPrincipal.style.transform = 'scale(0.95)';
+        
+        setTimeout(() => {
+            imagenPrincipal.src = url;
+            imagenPrincipal.style.opacity = '1';
+            imagenPrincipal.style.transform = 'scale(1)';
+        }, 200);
+        
+        document.querySelectorAll('.miniatura').forEach(mini => {
+            mini.classList.remove('active');
+        });
+        
+        elemento.classList.add('active');
+    }
+
+    // Seleccionar tamaño
+    let precioBase = producto.tamanos[1].precio; // Por defecto el tamaño medio
+    function seleccionarTamano(elemento, ml, precio) {
+        document.querySelectorAll('.tamano-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        elemento.classList.add('active');
+        precioBase = precio;
+        document.querySelector('.precio').textContent = 'S/. ' + precioBase.toFixed(2);
+    }
+
+    // Cambiar cantidad
+    function cambiarCantidad(delta) {
+        const input = document.getElementById('cantidadInput');
+        let cantidad = parseInt(input.value);
+        cantidad = Math.max(1, cantidad + delta);
+        input.value = cantidad;
+    }
+
+    // Agregar al carrito con localStorage
+    function agregarAlCarrito() {
+        const cantidad = parseInt(document.getElementById('cantidadInput').value);
+        const tamano = document.querySelector('.tamano-btn.active').textContent;
+        
+        const productoCarrito = {
+            id: Date.now(),
+            titulo: producto.titulo,
+            marca: producto.marca,
+            tamano: tamano,
+            precio: precioBase,
+            cantidad: cantidad,
+            imagen: producto.imagenPrincipal,
+            total: (precioBase * cantidad).toFixed(2)
+        };
+        
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        carrito.push(productoCarrito);
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        
+        document.getElementById('detalleProducto').innerHTML = `
+            <strong style="color: #EFBF04;">${producto.titulo} ${tamano}</strong><br>
+            ${producto.marca}<br>
+            Cantidad: ${cantidad}<br>
+            <span style="font-size: 1.3rem; color: #EFBF04; font-weight: 700;">Total: S/. ${productoCarrito.total}</span>
+        `;
+        
+        document.getElementById('modalCarrito').style.display = 'flex';
+        actualizarContadorCarrito();
+    }
+
+    // Actualizar contador del carrito
+    function actualizarContadorCarrito() {
+        const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const contador = document.getElementById('carritoContador');
+        if (contador) {
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            contador.textContent = totalItems;
+            contador.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+    }
+
+    // Cerrar modal
+    function cerrarModal() {
+        document.getElementById('modalCarrito').style.display = 'none';
+    }
+
+    // Toggle favorito
+    function toggleFavorito(btn) {
+        const icon = btn.querySelector('i');
+        if (icon.classList.contains('fa-regular')) {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+            btn.style.color = '#ff4444';
+        } else {
+            icon.classList.remove('fa-solid');
+            icon.classList.add('fa-regular');
+            btn.style.color = '#EFBF04';
+        }
+    }
+
+    // Cambiar tabs
+    function cambiarTab(index) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn')[index].classList.add('active');
+        document.getElementById('tab' + index).classList.add('active');
+    }
+
+    // Cerrar modal con ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            cerrarModal();
+        }
+    });
+
+    // ðŸŽ¯ INICIALIZAR TODO AL CARGAR LA PÍGINA
+    document.addEventListener('DOMContentLoaded', () => {
+        crearParticulas();
+        cargarProducto();
+        actualizarContadorCarrito();
+    });
+    // OPTIMIZACIONES DE RENDIMIENTO
+
+// 1. Lazy Loading de Imágenes
+// Agregar al final de cada página
+document.addEventListener('DOMContentLoaded', () => {
+    // Lazy loading de imágenes
+    const images = document.querySelectorAll('img[data-src]');
+    
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+                observer.unobserve(img);
+            }
+        });
+    });
+    
+    images.forEach(img => imageObserver.observe(img));
+});
+
+// 2. Debounce para el buscador (optimizar búsqueda)
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+
+// 3. Optimizar animación de partículas
+// Reducir cantidad en móviles
+function crearParticulasOptimizadas() {
+    const particlesContainer = document.getElementById('particles');
+    const isMobile = window.innerWidth < 768;
+    const numParticles = isMobile ? 15 : 30; // Menos partículas en móvil
+    
+    for (let i = 0; i < numParticles; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.width = `${Math.random() * 100 + 50}px`;
+        particle.style.height = particle.style.width;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+        particlesContainer.appendChild(particle);
+    }
+}
+
+// 4. Preload de fuentes críticas
+// Agregar en <head> de todas las páginas
+/*
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" as="style">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style">
+*/
+
+// 5. Throttle para eventos de scroll
+function throttle(func, limit) {
+    let inThrottle;
+    return function() {
+        const args = arguments;
+        const context = this;
+        if (!inThrottle) {
+            func.apply(context, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+// Aplicar throttle al scroll
+window.addEventListener('scroll', throttle(() => {
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+}, 100));
+</script>
+
+</body>
+</html>
